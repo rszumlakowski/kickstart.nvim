@@ -541,6 +541,11 @@ do
     --   },
     -- },
     pickers = {
+      live_grep = {
+        additional_args = function(opts)
+          return {"--hidden"}
+        end
+      },
       find_files = {
         -- Find hidden files but exclude the .git directory
         find_command = { 'rg', '--files', '--hidden', '--glob', '!**/.git/*' },
