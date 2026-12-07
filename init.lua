@@ -434,7 +434,8 @@ do
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  vim.cmd.colorscheme 'sorbet'
+  -- vim.cmd.colorscheme 'sorbet'
+  vim.cmd.colorscheme 'lunaperche'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -1054,6 +1055,37 @@ end
 
 -- SECTION 11 - Rob's added plugins
 do
+  vim.pack.add { gh 'stevearc/quicker.nvim' }
+  require("quicker").setup({
+    keys = {
+      {
+        ">",
+        function()
+          require("quicker").expand({ before = 2, after = 2, add_to_existing = true })
+        end,
+        desc = "Expand quickfix context",
+      },
+      {
+        "<",
+        function()
+          require("quicker").collapse()
+        end,
+        desc = "Collapse quickfix context",
+      },
+    },
+  })
+
+  vim.keymap.set("n", "<leader>q", function()
+    require("quicker").toggle()
+  end, {
+    desc = "Toggle quickfix",
+  })
+  vim.keymap.set("n", "<leader>l", function()
+    require("quicker").toggle({ loclist = true })
+  end, {
+    desc = "Toggle loclist",
+  })
+
   vim.pack.add { gh 'gbprod/substitute.nvim' }
   require('substitute').setup {
     highlight_substituted_text = {
